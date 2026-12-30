@@ -13,4 +13,11 @@ class ComponentController extends Controller
         $components = Component::with('category')->orderBy('name')->get();
         return view('components.index', compact('components'));
     }
+
+    // Return the details of one component and the builds that use it
+    public function show(Component $component)
+    {
+        $component->load('category', 'buildItems.build');
+        return view('components.show', compact('component'));
+    }
 }

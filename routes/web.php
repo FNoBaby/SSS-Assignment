@@ -19,3 +19,4 @@ Route::get('/', function () {
 });
 
 Route::get('/components', [ComponentController::class, 'index'])->name('components.index');
+Route::get('/components/{component}', [ComponentController::class, 'show'])->name('components.show');

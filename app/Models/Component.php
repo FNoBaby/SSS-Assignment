@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Component extends Model
 {
@@ -17,6 +18,18 @@ class Component extends Model
     public function buildItems()
     {
         return $this->hasMany(BuildItem::class);
+    }
+
+    // Use the ID and name in URLs, for example 1-amd-ryzen-5-7600
+    public function getRouteKey()
+    {
+        return $this->id . '-' . Str::slug($this->name);
+    }
+
+    // Find the component from the ID at the start of the URL
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id', (int) $value)->first();
     }
 
     // Turn 18900 cents into €189.00

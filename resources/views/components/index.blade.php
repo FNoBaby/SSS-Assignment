@@ -22,7 +22,7 @@
             <tbody>
               @foreach ($components as $component)
                 <tr>
-                  <td>{{ $component->name }}</td>
+                  <td><a href="{{ route('components.show', $component) }}">{{ $component->name }}</a></td>
                   <td>{{ $component->category->name }}</td>
                   <td>{{ $component->socket ?? '—' }}</td>
                   <td class="text-right">{{ $component->formatted_price }}</td>
