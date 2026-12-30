@@ -9,6 +9,11 @@ class Build extends Model
 {
     use HasFactory;
 
+    public function buildItems()
+    {
+        return $this->hasMany(BuildItem::class);
+    }
+
     // Enable mass assignment
     protected $fillable = ['name'];
 }
