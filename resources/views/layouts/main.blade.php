@@ -22,7 +22,7 @@
 
         <div class="collapse navbar-collapse" id="main-nav">
           <ul class="navbar-nav ml-auto">
-            <li class="nav-item"><a href="#" class="nav-link">Catalogue</a></li>
+            <li class="nav-item {{ request()->routeIs('components.*') ? 'active' : '' }}"><a href="{{ route('components.index') }}" class="nav-link">Catalogue</a></li>
             <li class="nav-item"><a href="#" class="nav-link">New build</a></li>
             <li class="nav-item"><a href="#" class="nav-link">Saved builds</a></li>
           </ul>

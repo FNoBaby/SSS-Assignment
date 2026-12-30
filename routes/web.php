@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ComponentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,5 +15,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('components.index');
 });
+
+Route::get('/components', [ComponentController::class, 'index'])->name('components.index');
+Route::get('/components/{component}', [ComponentController::class, 'show'])->name('components.show');
